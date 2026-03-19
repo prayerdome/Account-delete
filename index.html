@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prayer Dome - Delete Account</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      color: #0f172a;
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    header {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      background: white;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 4px solid #d4af37;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    header p {
+      font-size: 16px;
+      opacity: 0.95;
+    }
+
+    .content {
+      padding: 40px;
+    }
+
+    .warning-box {
+      background: #fff0f0;
+      border-left: 5px solid #ef4444;
+      padding: 25px;
+      border-radius: 16px;
+      margin: 25px 0;
+      border: 1px solid #fecaca;
+    }
+
+    .warning-box h3 {
+      color: #b91c1c;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+    }
+
+    .warning-box i {
+      color: #ef4444;
+      font-size: 24px;
+    }
+
+    h2 {
+      color: #22c55e;
+      font-size: 26px;
+      margin: 30px 0 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    h2 i {
+      color: #d4af37;
+    }
+
+    h3 {
+      color: #d4af37;
+      font-size: 20px;
+      margin: 25px 0 10px;
+    }
+
+    .option-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 25px;
+      margin: 20px 0;
+      transition: all 0.3s;
+    }
+
+    .option-card:hover {
+      border-color: #22c55e;
+      box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.2);
+    }
+
+    .option-card h4 {
+      color: #22c55e;
+      font-size: 20px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-card h4 i {
+      font-size: 24px;
+    }
+
+    .option-card.instant h4 i {
+      color: #22c55e;
+    }
+
+    .option-card.email h4 i {
+      color: #d4af37;
+    }
+
+    .steps {
+      margin: 15px 0 20px 25px;
+    }
+
+    .steps li {
+      margin-bottom: 10px;
+      color: #334155;
+    }
+
+    .steps strong {
+      color: #0f172a;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #22c55e;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(34, 197, 94, 0.5);
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-danger:hover {
+      box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #22c55e;
+      color: #22c55e;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #22c55e;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 25px 0;
+      border: 2px solid #e2e8f0;
+    }
+
+    .info-box p {
+      margin-bottom: 10px;
+    }
+
+    .info-box ul {
+      margin-left: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.1);
+      color: #22c55e;
+      padding: 5px 15px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 5px;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .badge-red {
+      background: rgba(239, 68, 68, 0.1);
+      color: #b91c1c;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .footer-note {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #e2e8f0;
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .footer-note a {
+      color: #22c55e;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .confirmation-code {
+      background: #1e293b;
+      color: white;
+      font-family: monospace;
+      font-size: 24px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      display: inline-block;
+      margin: 10px 0;
+      letter-spacing: 2px;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+      margin: 40px 0;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+      }
+      
+      header {
+        padding: 25px;
+      }
+      
+      .content {
+        padding: 25px;
+      }
+      
+      h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="https://i.ibb.co/TB5Fx4tb/logo-0.png" alt="Prayer Dome Logo">
+      </div>
+      <h1>Prayer Dome</h1>
+      <p>Account Deletion Request</p>
+    </header>
+
+    <div class="content">
+      <!-- WARNING BANNER -->
+      <div class="warning-box">
+        <h3>
+          <i class="fas fa-exclamation-triangle"></i>
+          ⚠️ Warning: This action cannot be undone
+        </h3>
+        <p>Deleting your account will permanently remove all your personal data from Prayer Dome. This includes your profile, prayer requests, favorites, and membership information.</p>
+      </div>
+
+      <h2><i class="fas fa-trash-alt"></i> Delete Your Account</h2>
+      
+      <p>You have two options to delete your account. Choose the method that works best for you:</p>
+
+      <!-- OPTION 1: IN-APP DELETION -->
+      <div class="option-card instant">
+        <h4><i class="fas fa-bolt" style="color: #22c55e;"></i> Option 1: Instant Deletion (In-App)</h4>
+        <p><strong>Fastest method</strong> — Delete immediately from within the app</p>
+        
+        <ol class="steps">
+          <li><strong>Open</strong> the Prayer Dome app on your phone</li>
+          <li>Tap <strong>"ACCOUNT"</strong> in the bottom navigation menu</li>
+          <li>Click the <strong style="color: #ef4444;">"Request Data Deletion"</strong> button (red text)</li>
+          <li>Choose <strong>"Delete My Account Immediately"</strong></li>
+          <li>Type <strong class="confirmation-code">DELETE</strong> when prompted to confirm</li>
+          <li>Your account will be <strong>permanently deleted immediately</strong></li>
+        </ol>
+
+        <div style="background: #e6f7e6; padding: 15px; border-radius: 12px; margin-top: 15px;">
+          <p style="margin: 0; display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-check-circle" style="color: #22c55e; font-size: 20px;"></i>
+            <span><strong>✓ Instant deletion</strong> — No waiting, immediate removal</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- OPTION 2: EMAIL REQUEST -->
+      <div class="option-card email">
+        <h4><i class="fas fa-envelope" style="color: #d4af37;"></i> Option 2: Email Request (Manual)</h4>
+        <p><strong>If you can't access the app</strong> — Send an email request</p>
+        
+        <ol class="steps">
+          <li><strong>Send an email</strong> to <strong>prayerdome5@gmail.com</strong></li>
+          <li>Use the subject line: <strong>"Delete My Account"</strong></li>
+          <li>Include the following information in your email:</li>
+        </ol>
+
+        <div style="background: #f8fafc; padding: 20px; border-radius: 12px; margin: 15px 0; border: 2px dashed #d4af37;">
+          <p style="font-family: monospace; margin: 0;">
+Name: [Your Full Name]<br>
+Email: [Your Registered Email]<br>
+Username: [Your Prayer Dome Username]<br>
+Reason for deletion: [Optional]<br>
+<br>
+I confirm that I want all my personal data permanently deleted.
+          </p>
+        </div>
+
+        <ol class="steps" start="4">
+          <li>We will process your request within <strong>14 days</strong></li>
+          <li>You will receive a confirmation email once deletion is complete</li>
+        </ol>
+
+        <!-- EMAIL BUTTON -->
+        <div style="text-align: center; margin: 30px 0 10px;">
+          <a href="mailto:prayerdome5@gmail.com?subject=Delete%20My%20Account&body=Please%20delete%20my%20Prayer%20Dome%20account.%0D%0A%0D%0AName%3A%20%5BYour%20Full%20Name%5D%0D%0AEmail%3A%20%5BYour%20Registered%20Email%5D%0D%0AUsername%3A%20%5BYour%20Username%5D%0D%0A%0D%0AI%20confirm%20that%20I%20want%20all%20my%20personal%20data%20permanently%20deleted." 
+             class="btn btn-danger" style="font-size: 18px; padding: 15px 40px;">
+            <i class="fas fa-envelope"></i> Click to Email Deletion Request
+          </a>
+          <p style="margin-top: 10px; color: #64748b; font-size: 14px;">
+            <i class="fas fa-clock"></i> Processing time: up to 14 days
+          </p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- WHAT GETS DELETED -->
+      <h2><i class="fas fa-info-circle"></i> What Happens When You Delete</h2>
+
+      <div class="info-box">
+        <h4 style="color: #22c55e; margin-bottom: 15px;">✅ Permanently Deleted:</h4>
+        <ul>
+          <li><strong>Profile information</strong> — name, email, phone number</li>
+          <li><strong>Prayer requests</strong> — all your private and public prayer requests</li>
+          <li><strong>Favorites</strong> — saved Bible verses and bookmarks</li>
+          <li><strong>Quiz scores</strong> — your Bible quiz history and achievements</li>
+          <li><strong>Membership data</strong> — church membership applications and information</li>
+          <li><strong>Login credentials</strong> — you will no longer be able to log in</li>
+        </ul>
+      </div>
+
+      <div class="info-box" style="background: #fff8e7; border-color: #d4af37;">
+        <h4 style="color: #d4af37; margin-bottom: 15px;">⚠️ What Remains (Anonymized):</h4>
+        <ul>
+          <li><strong>Public prayer requests</strong> — will show as posted by "Anonymous"</li>
+          <li><strong>Public testimonies</strong> — will show as shared by "Anonymous"</li>
+          <li><strong>Comments on prayers</strong> — will show as "Anonymous"</li>
+        </ul>
+        <p style="margin-top: 15px; font-style: italic; color: #64748b;">Note: Your name and email are completely removed. The content remains but cannot be traced back to you.</p>
+      </div>
+
+      <!-- CONFIRMATION STEPS -->
+      <h2><i class="fas fa-check-circle"></i> Confirmation Process</h2>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin: 25px 0;">
+        <div style="text-align: center; padding: 20px; background: #f8fafc; border-radius: 16px;">
+          <div style="background: #22c55e; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin: 0 auto 10px;">1</div>
+          <strong>Request Received</strong>
+          <p style="font-size: 13px; margin-top: 5px;">We confirm we got your request</p>
+        </div>
+        
+        <div style="text-align: center; padding: 20px; background: #f8fafc; border-radius: 16px;">
+          <div style="background: #d4af37; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin: 0 auto 10px;">2</div>
+          <strong>Verification</strong>
+          <p style="font-size: 13px; margin-top: 5px;">We verify it's really you</p>
+        </div>
+        
+        <div style="text-align: center; padding: 20px; background: #f8fafc; border-radius: 16px;">
+          <div style="background: #ef4444; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin: 0 auto 10px;">3</div>
+          <strong>Data Deleted</strong>
+          <p style="font-size: 13px; margin-top: 5px;">All your data is removed</p>
+        </div>
+        
+        <div style="text-align: center; padding: 20px; background: #f8fafc; border-radius: 16px;">
+          <div style="background: #22c55e; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin: 0 auto 10px;">4</div>
+          <strong>Confirmation</strong>
+          <p style="font-size: 13px; margin-top: 5px;">We email you when done</p>
+        </div>
+      </div>
+
+      <!-- IMPORTANT NOTES -->
+      <div style="background: #1e293b; color: white; padding: 30px; border-radius: 20px; margin: 30px 0;">
+        <h3 style="color: white; margin-top: 0;"><i class="fas fa-lightbulb"></i> Important Notes</h3>
+        <ul style="color: #cbd5e1;">
+          <li style="margin-bottom: 10px;"><strong>After deletion, you cannot recover your account</strong> — This is permanent</li>
+          <li style="margin-bottom: 10px;"><strong>If you change your mind</strong> — You can cancel an email request by replying within 48 hours</li>
+          <li style="margin-bottom: 10px;"><strong>In-app deletion is instant</strong> — No waiting period</li>
+          <li style="margin-bottom: 10px;"><strong>Same email required</strong> — Requests must come from your registered email</li>
+        </ul>
+      </div>
+
+      <!-- QUICK ACTION BUTTONS -->
+      <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; margin: 40px 0 20px;">
+        <a href="mailto:prayerdome5@gmail.com?subject=Delete%20My%20Account&body=Please%20delete%20my%20Prayer%20Dome%20account.%0D%0A%0D%0AName%3A%20%5BYour%20Full%20Name%5D%0D%0AEmail%3A%20%5BYour%20Registered%20Email%5D%0D%0AUsername%3A%20%5BYour%20Username%5D%0D%0A%0D%0AI%20confirm%20that%20I%20want%20all%20my%20personal%20data%20permanently%20deleted." 
+           class="btn btn-danger">
+          <i class="fas fa-envelope"></i> Request Deletion via Email
+        </a>
+        <a href="#" onclick="window.print()" class="btn btn-outline">
+          <i class="fas fa-print"></i> Print Instructions
+        </a>
+      </div>
+
+      <!-- CONTACT INFO -->
+      <div style="background: #f8fafc; padding: 20px; border-radius: 16px; text-align: center; margin-top: 30px;">
+        <p><strong>Need help?</strong> Contact us at <a href="mailto:prayerdome5@gmail.com" style="color: #22c55e; text-decoration: none;">prayerdome5@gmail.com</a> or call <strong>+268 7658 1804</strong></p>
+        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px; flex-wrap: wrap;">
+          <span class="badge"><i class="fas fa-check"></i> GDPR Compliant</span>
+          <span class="badge badge-red"><i class="fas fa-trash"></i> Right to Delete</span>
+          <span class="badge"><i class="fas fa-clock"></i> 14 Day Processing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <p>
+        <i class="fas fa-home"></i> <a href="#" onclick="window.close()">Return to Prayer Dome App</a>
+      </p>
+      <p style="margin-top: 10px;">© 2018-2026 Prayer Dome Ministry. All Rights Reserved.</p>
+      <p style="font-size: 12px; margin-top: 10px;">Last Updated: March 19, 2026</p>
+    </div>
+  </div>
+</body>
+</html>
